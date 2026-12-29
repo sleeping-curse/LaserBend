@@ -1,0 +1,7 @@
+﻿Builds/
+JuceLibraryCode/
+.vs/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
