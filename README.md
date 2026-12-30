@@ -4,6 +4,8 @@
 
 LaserBend is a JUCE-based audio plugin combining pitch detection, transient detection and real-time pitch shifting to create expressive pitch-bend effects.
 
+<img width="761" height="393" alt="image" src="https://github.com/user-attachments/assets/7f0a0c74-3941-4eed-8969-afc5e14dd2d5" />
+
 ## Features
 
 - Real-time pitch shifting.
