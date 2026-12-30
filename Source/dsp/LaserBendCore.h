@@ -14,7 +14,7 @@ public:
         shift.prepare(sampleRate); bend.prepare(sampleRate);
         onset.prepare(sampleRate); engine.prepare(sampleRate);
     }
-    void setParameters(int octaveChoice /* -1, 0, +1 */, bool up, double amountSt, double timeMs) {
+    void setParameters(int octaveChoice /* -2, -1, 0, +1, +2 */, bool up, double amountSt, double timeMs) {
         shiftTarget = 24.0 * octaveChoice;
         shift.setSemitones(shiftTarget);
         bend.set(up, amountSt, timeMs);
