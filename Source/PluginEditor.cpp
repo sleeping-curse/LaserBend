@@ -9,6 +9,20 @@ namespace
     constexpr auto textColour = 0xffeeeeee;
     constexpr auto outlineColour = 0xff343b40;
 
+    class CompactChoiceLookAndFeel : public juce::LookAndFeel_V4
+    {
+    public:
+        juce::Font getTextButtonFont(juce::TextButton& button, int buttonHeight) override
+        {
+            auto font = juce::LookAndFeel_V4::getTextButtonFont(button, buttonHeight);
+            if (button.getButtonText() == "ORIGINAL")
+                font.setHeight(11.0f);
+            return font;
+        }
+    };
+
+    CompactChoiceLookAndFeel compactChoiceLookAndFeel;
+
     void setupLabel(juce::Label& label, const juce::String& text, float size)
     {
         label.setText(text, juce::dontSendNotification);
@@ -61,6 +75,7 @@ void LaserBendAudioProcessorEditor::setupChoice(ChoiceRow& row, const juce::Stri
     for (int i = 0; i < parameter->choices.size(); ++i)
     {
         auto* b = row.buttons.add(new juce::TextButton(parameter->choices[i]));
+        b->setLookAndFeel(&compactChoiceLookAndFeel);
         b->setClickingTogglesState(true);
         b->setRadioGroupId(group);
         b->setColour(juce::TextButton::buttonColourId, juce::Colour(0xff293237));
