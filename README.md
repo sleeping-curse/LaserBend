@@ -17,7 +17,7 @@ LaserBend is a JUCE-based audio plugin combining pitch detection, transient dete
 
 | Parameter | Description | Range |
 |---|---|---|
-| Pitch Shift | Static transposition | -2 OCT / ORIGINAL / +2 OCT |
+| Pitch Shift | Static transposition | -2 OCT / -1 OCT / ORIGINAL / +1 OCT / +2 OCT |
 | Direction | Bend direction | DOWN / UP |
 | Amount | Bend range | 0–36 semitones |
 | Time | Time to reach the target pitch | 10–5000 ms |
@@ -28,6 +28,12 @@ LaserBend is a JUCE-based audio plugin combining pitch detection, transient dete
 - Direction: DOWN
 - Amount: 12 semitones
 - Time: 300 ms
+
+## Download
+
+[Download LaserBend 1.1.0 for Windows x64 (VST3)](https://github.com/sleeping-curse/LaserBend/releases/download/v1.1.0/LaserBend-Windows-x64-VST3.zip)
+
+See the [1.1.0 release notes](https://github.com/sleeping-curse/LaserBend/releases/tag/v1.1.0) for details.
 
 ## Requirements
 
