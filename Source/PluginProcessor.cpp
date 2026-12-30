@@ -19,7 +19,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout LaserBendAudioProcessor::cre
     timeRange.setSkewForCentre(300.0f);
     return {
         std::make_unique<juce::AudioParameterChoice>(juce::ParameterID{ "pitchShift", 1 }, "Pitch Shift",
-            juce::StringArray{ "-2 OCT", "ORIGINAL", "+2 OCT" }, 1),
+            juce::StringArray{ "-2 OCT", "-1 OCT", "ORIGINAL", "+1 OCT", "+2 OCT" }, 2),
         std::make_unique<juce::AudioParameterChoice>(juce::ParameterID{ "direction", 1 }, "Direction",
             juce::StringArray{ "DOWN", "UP" }, 0),
         std::make_unique<juce::AudioParameterFloat>(juce::ParameterID{ "amount", 1 }, "Amount",
@@ -37,7 +37,7 @@ bool LaserBendAudioProcessor::isBusesLayoutSupported(const BusesLayout& l) const
 
 void LaserBendAudioProcessor::updateCore()
 {
-    core.setParameters((int) shift->load() - 1, direction->load() > 0.5f, amount->load(), time->load());
+    core.setParameters((int) shift->load() - 2, direction->load() > 0.5f, amount->load(), time->load());
 }
 
 void LaserBendAudioProcessor::prepareToPlay(double sampleRate, int)
